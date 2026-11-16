@@ -10,7 +10,7 @@ import {
 } from "@masseater.dev/aredoko-protocol";
 import { Array, Effect, HashMap, HashSet, Option, Record, SchemaAST, pipe } from "effect";
 
-import { csharpTypes } from "./json-schema-csharp.ts";
+import { csharpTypes } from "#/shared/lib/json-schema-csharp.ts";
 
 const NAMESPACE = "Aredoko.Protocol";
 const GROUPS = { AredokoRpcs };

@@ -3,7 +3,7 @@ import type { ActionType, GameStateType } from "@masseater.dev/sts2-protocol";
 import { Effect, Option, Ref, Schedule, Schema, pipe } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { Sts2Failed } from "./errors.ts";
+import { Sts2Failed } from "#/shared/lib/errors.ts";
 
 type Observation = Readonly<{ state: GameStateType; print: string; stable: number }>;
 

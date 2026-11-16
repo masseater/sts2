@@ -3,9 +3,6 @@ import type { CallToolResult, McpServer } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import type { HttpClient } from "effect/http";
 
-import { act, screenshot, settle, state, waitReady } from "./bridge.ts";
-import { Sts2Failed } from "./errors.ts";
-import { deployScript, launchScript, logScript, stopScript } from "./guest-scripts.ts";
 import {
   ACT_SCHEMA,
   DEFAULT_LOG_LINES,
@@ -17,16 +14,24 @@ import {
   LAUNCH_SCHEMA,
   LOGS_SCHEMA,
   MIN_INSTANCES,
-} from "./inputs.ts";
+} from "#/entities/request/index.ts";
 import type {
   ActRequest,
   DeployRequest,
   InstanceRequest,
   LaunchRequest,
   LogsRequest,
-} from "./inputs.ts";
-import { Vm } from "./vm.ts";
-import type { Output } from "./vm.ts";
+} from "#/entities/request/index.ts";
+import { act, screenshot, settle, state, waitReady } from "#/features/act-in-game/index.ts";
+import {
+  deployScript,
+  launchScript,
+  logScript,
+  stopScript,
+} from "#/features/manage-guest/index.ts";
+import { Vm } from "#/shared/api/index.ts";
+import type { Output } from "#/shared/api/index.ts";
+import { Sts2Failed } from "#/shared/lib/errors.ts";
 
 /** @internal */
 export type Services = Vm | HttpClient.HttpClient;

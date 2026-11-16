@@ -1,7 +1,7 @@
 import { BRIDGE_BASE_PORT, JOIN_CLIENT_ID_BASE } from "@masseater.dev/sts2-protocol";
 import { Array as Arr, pipe } from "effect";
 
-import { list, quote } from "./powershell.ts";
+import { list, quote } from "#/shared/lib/powershell.ts";
 
 type DevLoop = Readonly<{
   mods: readonly string[];

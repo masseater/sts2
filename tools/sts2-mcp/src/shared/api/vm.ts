@@ -15,8 +15,8 @@ import {
 } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { Sts2Failed } from "./errors.ts";
-import { encodePowerShell, quote, withTextOutput } from "./powershell.ts";
+import { Sts2Failed } from "#/shared/lib/errors.ts";
+import { encodePowerShell, quote, withTextOutput } from "#/shared/lib/powershell.ts";
 
 export type Output = Readonly<{ exitCode: number; output: string }>;
 
@@ -33,7 +33,7 @@ type VmShape = Readonly<{
 }>;
 
 const SSH_HOST = "win";
-const HOST_SCRIPT = new URL("../vm/host.ps1", import.meta.url);
+const HOST_SCRIPT = new URL("../../../vm/host.ps1", import.meta.url);
 const SSH_OPTIONS = ["-o", "BatchMode=yes", "-o", "ServerAliveInterval=15"] as const;
 const SUCCESS = 0;
 const TUNNEL_READY = "sts2-mcp tunnel ready";
@@ -42,7 +42,7 @@ const HOST_PRELUDE =
   "[Console]::OutputEncoding = [Text.Encoding]::UTF8; $PSStyle.OutputRendering = 'PlainText'; $ProgressPreference = 'SilentlyContinue'";
 
 /** @internal */
-export class Vm extends Context.Service<Vm, VmShape>()("sts2-mcp/vm") {}
+export class Vm extends Context.Service<Vm, VmShape>()("sts2-mcp/shared/api/vm") {}
 
 const failed = (cause: unknown): Sts2Failed => Sts2Failed.make({ message: String(cause) });
 

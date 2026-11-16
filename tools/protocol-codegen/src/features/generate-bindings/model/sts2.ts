@@ -7,7 +7,7 @@ import {
 } from "@masseater.dev/sts2-protocol";
 import { Array, Effect } from "effect";
 
-import { csharpTypes } from "./json-schema-csharp.ts";
+import { csharpTypes } from "#/shared/lib/json-schema-csharp.ts";
 
 const NAMESPACE = "AgentBridge.Protocol";
 
