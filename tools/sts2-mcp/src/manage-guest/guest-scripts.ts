@@ -21,7 +21,10 @@ export type Launch = Readonly<{ instances: number; mods: readonly string[] }>;
 export type Logs = Readonly<{ instance: number; lines: number }>;
 
 /** @hime5 sts2-mcp.guest-scripts.repository */
-const REPOSITORY = String.raw`C:\dev\masseater.dev`;
+const REPOSITORY = String.raw`C:\dev\sts2`;
+
+/** @hime5 sts2-mcp.guest-scripts.repository-url */
+const REPOSITORY_URL = "https://github.com/masseater/sts2";
 
 /** @hime5 sts2-mcp.guest-scripts.dev-loop */
 const DEV_LOOP = String.raw`${REPOSITORY}\apps\sts2-mods\vm\dev-loop.ps1`;
@@ -72,6 +75,8 @@ const devLoop = ({ mods, instances, launch, build }: DevLoop): string =>
   );
 
 const fetchRef = (ref: string): readonly string[] => [
+  `if (-not (Test-Path ${quote(REPOSITORY)})) { git clone --quiet ${quote(REPOSITORY_URL)} ${quote(REPOSITORY)} }`,
+  "if ($LASTEXITCODE -ne 0) { exit 1 }",
   `git -C ${quote(REPOSITORY)} fetch --quiet origin ${quote(ref)}`,
   "if ($LASTEXITCODE -ne 0) { exit 1 }",
 ];

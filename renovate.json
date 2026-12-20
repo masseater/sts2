@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>masseater/ecosystems//libs/msch/renovate",
+    "github>masseater/ecosystems//libs/vite-plus-adopt/renovate"
+  ],
+  "packageRules": [
+    {
+      "description": "Slay the Spire 2 は net9.0 で動き、Godot 4.8 の GodotSharp は net10.0 を求めて restore が落ちる。ゲームが net10.0 へ移るまで 4.7 の中に留める。",
+      "matchPackageNames": ["Godot.NET.Sdk", "GodotSharp"],
+      "allowedVersions": "/^4\\.7\\./"
+    },
+    {
+      "description": "公開ライブラリの engines.node は対応する下限を範囲で書く。Renovate が現在の版に固定すると、その版でしか動かない宣言になる。範囲だけを更新しない。ルートや private のワークスペースが固定した版まで止めると、Node のセキュリティリリースに追従できなかった。",
+      "matchDepTypes": ["engines"],
+      "matchCurrentValue": "/^[<>=^~]/",
+      "enabled": false
+    }
+  ]
+}

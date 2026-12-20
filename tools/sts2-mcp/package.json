@@ -8,7 +8,6 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@effect/platform-node": "catalog:",
     "@masseater.dev/sts2-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/node-repo": "catalog:",
@@ -16,7 +15,6 @@
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }
