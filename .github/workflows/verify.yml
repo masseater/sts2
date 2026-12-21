@@ -45,20 +45,8 @@ jobs:
         with:
           suffix: ""
 
-  release:
-    needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - run: gh workflow run release.yml --ref main
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-
   finished:
-    needs: [verify, release]
+    needs: [verify]
     if: always()
     permissions:
       actions: read
