@@ -14,6 +14,12 @@ MyFirstMod is the template sample that adds a card, a relic and a power. AgentBr
 
 None of the mods has been verified against a game update. When an update changes the classes of the game, the patches stop applying and the mod has to be rebuilt against the new version.
 
+## Play with an agent
+
+The MCP server `sts2` lets an agent try a mod in the real game without a person at the keyboard. `sts2_start` builds the mods and starts the game, `sts2_state` returns the screen, the run, the combat and the controls that can be pressed, `sts2_act` performs one action, `sts2_screenshot` returns a PNG, `sts2_logs` returns the end of the game log, and `sts2_stop` closes the game. The server reads and presses through AgentBridge.
+
+The server is made for the author's setup and does not run anywhere else: it reaches a Windows PC with `ssh win` and runs the game in a virtual machine named `sts2-dev` on it. The `.mcp.json` of this repository registers it for [Claude Code](https://code.claude.com/docs).
+
 ## Build a mod
 
 Build on a PC that has the game installed through Steam. Install the [.NET SDK 10.0](https://dotnet.microsoft.com/download), [MegaDot 4.5.1](https://megadot.megacrit.com/) (MegaCrit's build of the [Godot](https://godotengine.org) engine) and [Vite+](https://viteplus.dev), then subscribe to [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) on the Steam Workshop. On a Mac, `curl -fsSL https://megadot.megacrit.com/install.sh | sh` installs MegaDot.
