@@ -1,9 +1,9 @@
-import { Action, ActionResult, GameState, bridgePort } from "@masseater.dev/sts2-protocol";
-import type { ActionType, GameStateType } from "@masseater.dev/sts2-protocol";
 import { Effect, Option, Ref, Schedule, Schema, pipe } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import { Sts2Failed } from "#/errors.ts";
+import { Action, ActionResult, GameState, bridgePort } from "#/protocol/index.ts";
+import type { ActionType, GameStateType } from "#/protocol/index.ts";
 
 /** @hime5 sts2-mcp.bridge.observation */
 type Observation = Readonly<{ state: GameStateType; print: string; stable: number }>;

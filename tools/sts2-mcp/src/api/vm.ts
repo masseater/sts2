@@ -1,6 +1,5 @@
 import { stripVTControlCharacters } from "node:util";
 
-import { bridgePort } from "@masseater.dev/sts2-protocol";
 import {
   Array as Arr,
   Context,
@@ -19,6 +18,7 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { Sts2Failed } from "#/errors.ts";
 import { encodePowerShell, quote, withTextOutput } from "#/powershell.ts";
+import { bridgePort } from "#/protocol/index.ts";
 
 /** @hime5 sts2-mcp.vm.output */
 export type Output = Readonly<{ exitCode: number; output: string }>;

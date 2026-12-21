@@ -1,4 +1,3 @@
-import type { GameStateType } from "@masseater.dev/sts2-protocol";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { Vm, defineTool, guest, recovered, waitReady } from "#/api/index.ts";
@@ -12,6 +11,7 @@ import {
   stopScript,
 } from "#/manage-guest/guest-scripts.ts";
 import { deployPlan, inspectionOf, launchMods } from "#/manage-guest/start-plan.ts";
+import type { GameStateType } from "#/protocol/index.ts";
 import {
   DEFAULT_LOG_LINES,
   EMPTY_SCHEMA,

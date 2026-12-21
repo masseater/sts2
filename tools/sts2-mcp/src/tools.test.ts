@@ -1,10 +1,10 @@
 import { expect, it } from "@effect/vitest";
-import type { GameStateType } from "@masseater.dev/sts2-protocol";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe, Context, Ref } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import type { Output } from "#/api/index.ts";
+import type { GameStateType } from "#/protocol/index.ts";
 
 import { Vm } from "./api/index.ts";
 import MAIN_MENU from "./main-menu.json";

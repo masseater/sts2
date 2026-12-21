@@ -1,7 +1,7 @@
-import { BRIDGE_BASE_PORT, JOIN_CLIENT_ID_BASE } from "@masseater.dev/sts2-protocol";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { list, quote } from "#/powershell.ts";
+import { BRIDGE_BASE_PORT, JOIN_CLIENT_ID_BASE } from "#/protocol/index.ts";
 
 /** @hime5 sts2-mcp.guest-scripts.dev-loop-options */
 type DevLoop = Readonly<{

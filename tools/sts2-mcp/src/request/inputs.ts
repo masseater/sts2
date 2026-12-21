@@ -1,5 +1,6 @@
-import { Action } from "@masseater.dev/sts2-protocol";
 import { Array as Arr, Schema, String as Str, pipe } from "effect";
+
+import { Action } from "#/protocol/index.ts";
 
 /** @hime5 sts2-mcp.inputs.max-instances */
 const MAX_INSTANCES = 4;

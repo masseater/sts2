@@ -2,9 +2,9 @@ import { runMain } from "@r_masseater/node-repo/node-main";
 import { Effect, FileSystem, Path, Schema } from "effect";
 import { Command, Flag } from "effect/cli";
 
-import { sts2 } from "#/generate-bindings/index.ts";
+import { sts2 } from "#/generate-csharp/generate-bindings/index.ts";
 
-/** @hime5 protocol-codegen.protocol-codegen-command.sts2-output */
+/** @hime5 sts2-mcp.generate-csharp.generate-csharp-command.sts2-output */
 const STS2_OUTPUT = "../../apps/sts2-mods/mods/AgentBridge/AgentBridgeCode/Protocol.g.cs";
 
 const taggedError = Schema.TaggedError;
@@ -14,7 +14,7 @@ class StaleProtocol extends taggedError<StaleProtocol, { readonly brand: unique 
   { path: Schema.String },
 ) {}
 
-/** @hime5 protocol-codegen.protocol-codegen-command.output */
+/** @hime5 sts2-mcp.generate-csharp.generate-csharp-command.output */
 type Output = Readonly<{ path: string; source: string }>;
 
 const write = Effect.fn(function* write({ path: output, source }: Output) {
@@ -33,9 +33,9 @@ const verify = Effect.fn(function* verify({ path: output, source }: Output) {
   );
 });
 
-/** @hime5 protocol-codegen.protocol-codegen-command.command */
+/** @hime5 sts2-mcp.generate-csharp.generate-csharp-command.command */
 const command = Command.make(
-  "protocol-codegen",
+  "generate-csharp",
   { check: Flag.Boolean("check").pipe(Flag.withDefault(false)) },
   ({ check }) =>
     Effect.gen(function* codegen() {
@@ -48,6 +48,6 @@ const command = Command.make(
     }),
 );
 
-export const runProtocolCodegen = (): void => {
-  command.pipe(Command.run({ version: "0.0.0" }), runMain("protocol-codegen"));
+export const runGenerateCsharp = (): void => {
+  command.pipe(Command.run({ version: "0.0.0" }), runMain("generate-csharp"));
 };

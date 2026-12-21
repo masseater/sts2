@@ -1,17 +1,18 @@
+import { csharpTypes } from "@r_masseater/node-repo/effect2cs";
+import { Array, Effect } from "effect";
+
 import {
   Action,
   ActionResult,
   BRIDGE_BASE_PORT,
   GameState,
   JOIN_CLIENT_ID_BASE,
-} from "@masseater.dev/sts2-protocol";
-import { csharpTypes } from "@r_masseater/node-repo/effect2cs";
-import { Array, Effect } from "effect";
+} from "#/protocol/index.ts";
 
-/** @hime5 protocol-codegen.sts2.namespace */
+/** @hime5 sts2-mcp.generate-csharp.sts2.namespace */
 const NAMESPACE = "AgentBridge.Protocol";
 
-/** @hime5 protocol-codegen.sts2.constants */
+/** @hime5 sts2-mcp.generate-csharp.sts2.constants */
 const constants: readonly string[] = [
   `namespace ${NAMESPACE}`,
   "{",
