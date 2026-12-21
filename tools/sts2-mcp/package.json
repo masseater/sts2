@@ -8,10 +8,10 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@masseater.dev/sts2-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/node-repo": "catalog:",
-    "effect": "catalog:stack"
+    "effect": "catalog:stack",
+    "quicktype-core": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",

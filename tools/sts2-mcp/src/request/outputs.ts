@@ -1,5 +1,6 @@
-import { ActionResult, GameState } from "@masseater.dev/sts2-protocol";
 import { Schema } from "effect";
+
+import { ActionResult, GameState } from "#/protocol/index.ts";
 
 /** @hime5 sts2-mcp.outputs.guest-output-schema */
 const GuestOutput = Schema.Struct({

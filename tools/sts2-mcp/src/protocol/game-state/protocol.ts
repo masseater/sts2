@@ -1,20 +1,20 @@
 import { Schema } from "effect";
 
-/** @hime5 sts2-protocol.game-state.power */
+/** @hime5 sts2-mcp.protocol.game-state.power */
 export const Power = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
   amount: Schema.Int,
 }).annotate({ identifier: "Power" });
 
-/** @hime5 sts2-protocol.game-state.intent */
+/** @hime5 sts2-mcp.protocol.game-state.intent */
 export const Intent = Schema.Struct({
   type: Schema.String,
   damage: Schema.NullOr(Schema.Int),
   hits: Schema.NullOr(Schema.Int),
 }).annotate({ identifier: "Intent" });
 
-/** @hime5 sts2-protocol.game-state.creature */
+/** @hime5 sts2-mcp.protocol.game-state.creature */
 export const Creature = Schema.Struct({
   combatId: Schema.Int,
   id: Schema.String,
@@ -27,7 +27,7 @@ export const Creature = Schema.Struct({
   intents: Schema.Array(Intent),
 }).annotate({ identifier: "Creature" });
 
-/** @hime5 sts2-protocol.game-state.card */
+/** @hime5 sts2-mcp.protocol.game-state.card */
 export const Card = Schema.Struct({
   index: Schema.Int,
   id: Schema.String,
@@ -41,14 +41,14 @@ export const Card = Schema.Struct({
   description: Schema.String,
 }).annotate({ identifier: "Card" });
 
-/** @hime5 sts2-protocol.game-state.deck-card */
+/** @hime5 sts2-mcp.protocol.game-state.deck-card */
 export const DeckCard = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
   upgraded: Schema.Boolean,
 }).annotate({ identifier: "DeckCard" });
 
-/** @hime5 sts2-protocol.game-state.potion */
+/** @hime5 sts2-mcp.protocol.game-state.potion */
 export const Potion = Schema.Struct({
   slot: Schema.Int,
   id: Schema.String,
@@ -56,13 +56,13 @@ export const Potion = Schema.Struct({
   target: Schema.String,
 }).annotate({ identifier: "Potion" });
 
-/** @hime5 sts2-protocol.game-state.relic */
+/** @hime5 sts2-mcp.protocol.game-state.relic */
 export const Relic = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
 }).annotate({ identifier: "Relic" });
 
-/** @hime5 sts2-protocol.game-state.player */
+/** @hime5 sts2-mcp.protocol.game-state.player */
 export const Player = Schema.Struct({
   netId: Schema.String,
   me: Schema.Boolean,
@@ -77,14 +77,14 @@ export const Player = Schema.Struct({
   deck: Schema.Array(DeckCard),
 }).annotate({ identifier: "Player" });
 
-/** @hime5 sts2-protocol.game-state.map-node */
+/** @hime5 sts2-mcp.protocol.game-state.map-node */
 export const MapNode = Schema.Struct({
   col: Schema.Int,
   row: Schema.Int,
   type: Schema.String,
 }).annotate({ identifier: "MapNode" });
 
-/** @hime5 sts2-protocol.game-state.run */
+/** @hime5 sts2-mcp.protocol.game-state.run */
 export const Run = Schema.Struct({
   act: Schema.Int,
   floor: Schema.Int,
@@ -95,7 +95,7 @@ export const Run = Schema.Struct({
   nextNodes: Schema.Array(MapNode),
 }).annotate({ identifier: "Run" });
 
-/** @hime5 sts2-protocol.game-state.combat */
+/** @hime5 sts2-mcp.protocol.game-state.combat */
 export const Combat = Schema.Struct({
   turn: Schema.Int,
   phase: Schema.String,
@@ -109,7 +109,7 @@ export const Combat = Schema.Struct({
   enemies: Schema.Array(Creature),
 }).annotate({ identifier: "Combat" });
 
-/** @hime5 sts2-protocol.game-state.control */
+/** @hime5 sts2-mcp.protocol.game-state.control */
 export const Control = Schema.Struct({
   id: Schema.String,
   kind: Schema.String,
@@ -120,7 +120,7 @@ export const Control = Schema.Struct({
   height: Schema.Int,
 }).annotate({ identifier: "Control" });
 
-/** @hime5 sts2-protocol.game-state.bridge */
+/** @hime5 sts2-mcp.protocol.game-state.bridge */
 export const Bridge = Schema.Struct({
   version: Schema.String,
   gameVersion: Schema.String,
@@ -128,7 +128,7 @@ export const Bridge = Schema.Struct({
   port: Schema.Int,
 }).annotate({ identifier: "Bridge" });
 
-/** @hime5 sts2-protocol.game-state.game-state */
+/** @hime5 sts2-mcp.protocol.game-state.game-state */
 export const GameState = Schema.Struct({
   bridge: Bridge,
   frame: Schema.Int,
@@ -140,7 +140,7 @@ export const GameState = Schema.Struct({
   controls: Schema.Array(Control),
 }).annotate({ identifier: "GameState" });
 
-/** @hime5 sts2-protocol.game-state.action */
+/** @hime5 sts2-mcp.protocol.game-state.action */
 export const Action = Schema.Union([
   Schema.TaggedStruct("press", { control: Schema.String }),
   Schema.TaggedStruct("play_card", { card: Schema.Int, target: Schema.NullOr(Schema.Int) }),
@@ -149,7 +149,7 @@ export const Action = Schema.Union([
   Schema.TaggedStruct("console", { command: Schema.String }),
 ]).annotate({ identifier: "BridgeAction" });
 
-/** @hime5 sts2-protocol.game-state.action-result */
+/** @hime5 sts2-mcp.protocol.game-state.action-result */
 export const ActionResult = Schema.Struct({
   ok: Schema.Boolean,
   message: Schema.String,
