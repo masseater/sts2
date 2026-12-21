@@ -22,9 +22,9 @@ The server is made for the author's setup and does not run anywhere else: it rea
 
 ## Build a mod
 
-Build on a PC that has the game installed through Steam. Install the [.NET SDK 10.0](https://dotnet.microsoft.com/download), [MegaDot 4.5.1](https://megadot.megacrit.com/) (MegaCrit's build of the [Godot](https://godotengine.org) engine) and [Vite+](https://viteplus.dev), then subscribe to [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) on the Steam Workshop. On a Mac, `curl -fsSL https://megadot.megacrit.com/install.sh | sh` installs MegaDot.
+Build on a PC that has the game installed through Steam. Install [MegaDot 4.5.1](https://megadot.megacrit.com/) (MegaCrit's build of the [Godot](https://godotengine.org) engine) and [Vite+](https://viteplus.dev), then subscribe to [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) on the Steam Workshop. On a Mac, `curl -fsSL https://megadot.megacrit.com/install.sh | sh` installs MegaDot.
 
-Copy `local.props.example` to `local.props` in the directory that holds the `mods` folder and set `GodotPath`, and `Sts2Path` when the game is not in its default location. A Mac with the default install needs neither. Then run `vp install` at the root of this repository and the following in the directory that holds the `mods` folder.
+Copy `local.props.example` to `local.props` in the directory that holds the `mods` folder and set `GodotPath`, and `Sts2Path` when the game is not in its default location. A Mac with the default install needs neither. Then run `vp install` at the root of this repository, which also installs the .NET SDK 11.0.101 that `global.json` pins (the mods themselves target net9.0), and the following in the directory that holds the `mods` folder.
 
 ```sh
 vp run build                      # every mod
