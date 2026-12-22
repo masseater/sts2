@@ -1,7 +1,6 @@
-import { enableCompileCache } from "node:module";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runGenerateCsharp } = await import("#/generate-csharp/index.ts");
-
-runGenerateCsharp();
+start(manifest, import("#/generate-csharp-command.ts"));

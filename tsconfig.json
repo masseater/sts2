@@ -28,7 +28,7 @@
       {
         "name": "@effect/language-service",
         "diagnostics": false,
-        "allowedExperimentalApis": ["@r_masseater/node-repo"]
+        "allowedExperimentalApis": ["@r_masseater/node-repo", "@r_masseater/tarquelo"]
       }
     ]
   },

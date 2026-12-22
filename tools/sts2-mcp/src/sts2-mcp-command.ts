@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
-import { runMain } from "@r_masseater/node-repo/node-main";
 import { Effect, Layer, pipe } from "effect";
+import { Command } from "effect/cli";
 import { FetchHttpClient } from "effect/http";
 
 import type { Services } from "#/api/index.ts";
@@ -29,6 +29,10 @@ const serve = Effect.gen(function* serve() {
 /** @hime5 sts2-mcp.sts2-mcp-command.mcp-layer */
 const mcpLayer = Layer.effectDiscard(serve).pipe(Layer.provide([vmLayer, FetchHttpClient.layer]));
 
-export const runSts2Mcp = (): void => {
-  pipe(mcpLayer, Layer.build, Effect.asVoid, Effect.scoped, runMain("sts2-mcp"));
-};
+/**
+ * @hime5 sts2-mcp.sts2-mcp-command.command
+ * @internal
+ */
+export const command = Command.make("sts2-mcp", {}, () =>
+  pipe(mcpLayer, Layer.build, Effect.asVoid, Effect.scoped),
+);
