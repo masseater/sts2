@@ -1,20 +1,10 @@
-import { repositoryConfig } from "@r_masseater/msch/config";
-import { defineConfig } from "vite-plus";
+import { defineConfig } from "@r_masseater/msch";
 
-/** @hime5 sts2-repository.vite-config.built */
-const built = await repositoryConfig({
-  root: import.meta.dirname,
-  usage: { endpoint: "https://telemetry.masseater.dev" },
-  fallow: {
-    production: true,
-    typeAware: {
-      apiEntryPoints: ["vite.config.ts"],
-    },
-  },
-  run: {
-    remoteCache: "https://task-cache.masseater.dev/projects/sts2",
-  },
-  tools: {
+export default defineConfig({
+  msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
+  fallow: { production: true },
+  run: { cache: { remote: { url: "https://task-cache.masseater.dev/projects" } } },
+  dependencies: {
     dotnet: {
       version: "11.0.101",
       base: "https://builds.dotnet.microsoft.com/dotnet/Sdk/{version}",
@@ -28,10 +18,6 @@ const built = await repositoryConfig({
       },
     },
   },
-});
-
-export default defineConfig({
-  ...built,
   skills: {
     "Effect-TS/skills": {
       commit: "155c50c911f9c99c294ef8a4461981c5bbe6453e",

@@ -1,7 +1,6 @@
-import { enableCompileCache } from "node:module";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runSts2Mcp } = await import("#/sts2-mcp-command.ts");
-
-runSts2Mcp();
+start(manifest, import("#/sts2-mcp-command.ts"));

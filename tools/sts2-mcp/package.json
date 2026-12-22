@@ -5,11 +5,13 @@
   "description": "MCP through which agents operate and observe Slay the Spire 2 in the VM via the AgentBridge mod.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/tarquelo": "catalog:",
     "effect": "catalog:stack",
     "quicktype-core": "catalog:"
   },

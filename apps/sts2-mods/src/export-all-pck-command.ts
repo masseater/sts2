@@ -1,5 +1,5 @@
-import { mustSucceed, outputOf, sha256Of } from "@r_masseater/node-repo/github-workflow";
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { run } from "@r_masseater/node-repo/process";
+import { sha256Of } from "@r_masseater/quinvaro";
 import {
   Array as Arr,
   Config,
@@ -11,6 +11,7 @@ import {
   String as Str,
   pipe,
 } from "effect";
+import { Command } from "effect/cli";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
 /** @hime5 sts2-mods.export-all-pck-command.megadot-version */
@@ -62,10 +63,7 @@ const downloadMegaDot = Effect.fn(function* downloadMegaDot(directory: string) {
   const zip = path.join(directory, "megadot.zip");
   yield* fs.makeDirectory(directory, { recursive: true });
   yield* fs.writeFile(zip, archive);
-  yield* mustSucceed({
-    command: "unzip",
-    args: ["-q", zip, "-d", directory, "-x", "*.debugsymbols"],
-  });
+  yield* run("unzip", ["-q", zip, "-d", directory, "-x", "*.debugsymbols"], { show: true });
   yield* fs.remove(zip);
 });
 
@@ -129,7 +127,7 @@ const sdkOf = (line: string): Option.Option<string> => {
 /** @hime5 sts2-mods.export-all-pck-command.dotnet-root */
 const dotnetRoot = Effect.gen(function* dotnetRoot() {
   const path = yield* Path.Path;
-  const sdks = yield* outputOf({ command: "dotnet", args: ["--list-sdks"] });
+  const sdks = yield* run("dotnet", ["--list-sdks"]);
   const sdk = pipe(
     Str.split("\n")(sdks),
     Arr.flatMap((line) => Option.toArray(sdkOf(line))),
@@ -164,9 +162,9 @@ const exportAllPck = Effect.gen(function* exportAllPck() {
   yield* Effect.forEach(
     mods,
     (mod) =>
-      mustSucceed({
-        command: "dotnet",
-        args: [
+      run(
+        "dotnet",
+        [
           "msbuild",
           path.join(root, "mods", mod, `${mod}.csproj`),
           "-restore",
@@ -176,12 +174,14 @@ const exportAllPck = Effect.gen(function* exportAllPck() {
           `-p:GodotPath=${godot}`,
           `-p:PckOutputDir=${path.join(out, mod)}/`,
         ],
-        env: { DOTNET_ROOT },
-      }),
+        { env: { DOTNET_ROOT }, show: true },
+      ),
     { concurrency: 1, discard: true },
   );
 });
 
-export const runExportAllPck = (): void => {
-  runMain("export-all-pck")(exportAllPck);
-};
+/**
+ * @hime5 sts2-mods.export-all-pck-command.command
+ * @internal
+ */
+export const command = Command.make("export-all-pck", {}, () => exportAllPck);
