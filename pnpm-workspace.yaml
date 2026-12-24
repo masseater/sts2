@@ -11,7 +11,7 @@ fetchRetryMaxtimeout: 120000
 catalogMode: prefer
 
 catalog:
-  "@effect/vitest": 4.2.1
+  "@effect/vitest": 4.2.2
   "@modelcontextprotocol/server": 2.6.0
   "@r_masseater/msch": 0.201.4
   "@r_masseater/node-repo": 0.20.0
@@ -24,7 +24,7 @@ catalog:
 catalogs:
   stack:
     "@effect/tsgo": 0.79.0
-    effect: 4.2.1
+    effect: 4.2.2
     fallow: 3.59.1
     fallow-type-aware: 3.59.1
     tsrs: 7.1.0
