@@ -13,9 +13,9 @@ catalogMode: prefer
 catalog:
   "@effect/vitest": 4.2.2
   "@modelcontextprotocol/server": 2.6.0
-  "@r_masseater/msch": 0.203.0
-  "@r_masseater/node-repo": 0.20.1
-  "@r_masseater/quinvaro": 0.5.1
+  "@r_masseater/msch": 0.205.2
+  "@r_masseater/node-repo": 0.20.4
+  "@r_masseater/quinvaro": 0.5.3
   "@r_masseater/tarquelo": 0.1.5
   "@types/node": 26.6.12
   oxlint-tsgolint: 7.1.2000
