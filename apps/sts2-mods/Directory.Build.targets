@@ -39,11 +39,11 @@
     <ItemGroup Condition="'$(IsSts2Mod)' == 'true'">
         <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.10" PrivateAssets="All" />
         <PackageReference Include="MicroUtils.HarmonyAnalyzers" Version="1.6.1" PrivateAssets="All" />
-        <PackageReference Include="Meziantou.Analyzer" Version="3.0.359" PrivateAssets="All" />
+        <PackageReference Include="Meziantou.Analyzer" Version="3.0.362" PrivateAssets="All" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(IsSts2Mod)' == 'true' and '$(ModHasPck)' == 'true'">
-        <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="0.2.1" PrivateAssets="All" />
+        <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="0.2.2" PrivateAssets="All" />
         <AdditionalFiles Include="$(ModAssetDir)/localization/**/*.json" />
     </ItemGroup>
 
