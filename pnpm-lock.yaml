@@ -208,8 +208,8 @@ catalogs:
       specifier: 7.1.2000
       version: 7.1.2000
     quicktype-core:
-      specifier: 26.0.0
-      version: 26.0.0
+      specifier: 26.1.0
+      version: 26.1.0
   stack:
     '@effect/tsgo':
       specifier: 0.80.0
@@ -298,13 +298,13 @@ importers:
         version: 0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)
       '@r_masseater/tarquelo':
         specifier: 'catalog:'
-        version: 0.1.5(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.0.0)
+        version: 0.1.5(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.1.0)
       effect:
         specifier: catalog:stack
         version: 4.2.2
       quicktype-core:
         specifier: 'catalog:'
-        version: 26.0.0
+        version: 26.1.0
     devDependencies:
       '@effect/vitest':
         specifier: 'catalog:'
@@ -4368,8 +4368,8 @@ packages:
     resolution: {integrity: sha512-LaDq8WI96p84Ep/TLtUevOKqrf5SNG1F/tGWIqNvWXpJVUoxED4BFYEs0aPxqDGTkHhp8flRhVzIEiO7F9GOPA==}
     engines: {node: '>=22'}
 
-  quicktype-core@26.0.0:
-    resolution: {integrity: sha512-tLSe2RkSj7c7ocTc+QMuQDGgEetGhZvKXLv1vNwpAQX2x8oOGYU9KSgJdIP9Qvy5hm47S2k3ZAX1LQAdS75JaA==}
+  quicktype-core@26.1.0:
+    resolution: {integrity: sha512-eTcwNgckrAwMMJj2yv/IdyeIq+wy9pULZpsXvN9YvTc+lwWd+oDzLBr8tJ+kW3NhwL6aZRh9LkVHa1MwY3JFLg==}
     engines: {node: '>=20.0.0'}
 
   rc-config-loader@4.2.0:
@@ -6341,7 +6341,7 @@ snapshots:
       pathe: 2.0.3
       tsrs: 7.1.0
 
-  '@r_masseater/tarquelo@0.1.5(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.0.0)':
+  '@r_masseater/tarquelo@0.1.5(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.1.0)':
     dependencies:
       '@effect/platform-node-shared': 4.2.1(effect@4.2.2)
       '@effect/sql-sqlite-node': 4.2.1(effect@4.2.2)
@@ -6350,7 +6350,7 @@ snapshots:
       effect: 4.2.2
     optionalDependencies:
       '@vscode/tree-sitter-wasm': 0.3.1
-      quicktype-core: 26.0.0
+      quicktype-core: 26.1.0
 
   '@r_masseater/textlint-rule-preset-ja@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/glossary@0.2.1)(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(sentence-splitter@5.1.2)(string-width@9.0.0)':
     dependencies:
@@ -9126,7 +9126,7 @@ snapshots:
     dependencies:
       hookified: 3.3.0
 
-  quicktype-core@26.0.0:
+  quicktype-core@26.1.0:
     dependencies:
       '@glideapps/ts-necessities': 2.2.3
       '@types/readable-stream': 4.0.10

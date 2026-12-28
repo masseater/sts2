@@ -19,7 +19,7 @@ catalog:
   "@r_masseater/tarquelo": 0.1.5
   "@types/node": 26.6.12
   oxlint-tsgolint: 7.1.2000
-  quicktype-core: 26.0.0
+  quicktype-core: 26.1.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
 catalogs:
   stack:
