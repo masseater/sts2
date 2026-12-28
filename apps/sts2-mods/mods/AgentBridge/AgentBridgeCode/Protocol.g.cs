@@ -53,13 +53,16 @@ namespace AgentBridge.Protocol
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         [JsonPropertyName("card")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long? Card { get; set; }
 
         [JsonPropertyName("target")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long? Target { get; set; }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         [JsonPropertyName("slot")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long? Slot { get; set; }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -82,6 +85,7 @@ namespace AgentBridge.Protocol
         public Control[] Controls { get; set; }
 
         [JsonPropertyName("frame")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Frame { get; set; }
 
         [JsonPropertyName("overlays")]
@@ -97,12 +101,14 @@ namespace AgentBridge.Protocol
     public partial class Bridge
     {
         [JsonPropertyName("clientId")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long? ClientId { get; set; }
 
         [JsonPropertyName("gameVersion")]
         public string GameVersion { get; set; }
 
         [JsonPropertyName("port")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Port { get; set; }
 
         [JsonPropertyName("version")]
@@ -115,18 +121,22 @@ namespace AgentBridge.Protocol
         public Creature[] Allies { get; set; }
 
         [JsonPropertyName("discardPile")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long DiscardPile { get; set; }
 
         [JsonPropertyName("drawPile")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long DrawPile { get; set; }
 
         [JsonPropertyName("enemies")]
         public Creature[] Enemies { get; set; }
 
         [JsonPropertyName("energy")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Energy { get; set; }
 
         [JsonPropertyName("exhaustPile")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long ExhaustPile { get; set; }
 
         [JsonPropertyName("hand")]
@@ -136,9 +146,11 @@ namespace AgentBridge.Protocol
         public string Phase { get; set; }
 
         [JsonPropertyName("stars")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Stars { get; set; }
 
         [JsonPropertyName("turn")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Turn { get; set; }
     }
 
@@ -148,12 +160,15 @@ namespace AgentBridge.Protocol
         public bool Alive { get; set; }
 
         [JsonPropertyName("block")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Block { get; set; }
 
         [JsonPropertyName("combatId")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long CombatId { get; set; }
 
         [JsonPropertyName("hp")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Hp { get; set; }
 
         [JsonPropertyName("id")]
@@ -163,6 +178,7 @@ namespace AgentBridge.Protocol
         public Intent[] Intents { get; set; }
 
         [JsonPropertyName("maxHp")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long MaxHp { get; set; }
 
         [JsonPropertyName("name")]
@@ -175,9 +191,11 @@ namespace AgentBridge.Protocol
     public partial class Intent
     {
         [JsonPropertyName("damage")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long? Damage { get; set; }
 
         [JsonPropertyName("hits")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long? Hits { get; set; }
 
         [JsonPropertyName("type")]
@@ -187,6 +205,7 @@ namespace AgentBridge.Protocol
     public partial class Power
     {
         [JsonPropertyName("amount")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Amount { get; set; }
 
         [JsonPropertyName("id")]
@@ -199,6 +218,7 @@ namespace AgentBridge.Protocol
     public partial class Card
     {
         [JsonPropertyName("cost")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Cost { get; set; }
 
         [JsonPropertyName("costsX")]
@@ -211,6 +231,7 @@ namespace AgentBridge.Protocol
         public string Id { get; set; }
 
         [JsonPropertyName("index")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Index { get; set; }
 
         [JsonPropertyName("name")]
@@ -232,6 +253,7 @@ namespace AgentBridge.Protocol
     public partial class Control
     {
         [JsonPropertyName("height")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Height { get; set; }
 
         [JsonPropertyName("id")]
@@ -244,24 +266,30 @@ namespace AgentBridge.Protocol
         public string Text { get; set; }
 
         [JsonPropertyName("width")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Width { get; set; }
 
         [JsonPropertyName("x")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long X { get; set; }
 
         [JsonPropertyName("y")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Y { get; set; }
     }
 
     public partial class Run
     {
         [JsonPropertyName("act")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Act { get; set; }
 
         [JsonPropertyName("ascension")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Ascension { get; set; }
 
         [JsonPropertyName("floor")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Floor { get; set; }
 
         [JsonPropertyName("mapPosition")]
@@ -280,9 +308,11 @@ namespace AgentBridge.Protocol
     public partial class MapNode
     {
         [JsonPropertyName("col")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Col { get; set; }
 
         [JsonPropertyName("row")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Row { get; set; }
 
         [JsonPropertyName("type")]
@@ -292,6 +322,7 @@ namespace AgentBridge.Protocol
     public partial class Player
     {
         [JsonPropertyName("block")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Block { get; set; }
 
         [JsonPropertyName("character")]
@@ -301,15 +332,19 @@ namespace AgentBridge.Protocol
         public DeckCard[] Deck { get; set; }
 
         [JsonPropertyName("gold")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Gold { get; set; }
 
         [JsonPropertyName("hp")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Hp { get; set; }
 
         [JsonPropertyName("maxEnergy")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long MaxEnergy { get; set; }
 
         [JsonPropertyName("maxHp")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long MaxHp { get; set; }
 
         [JsonPropertyName("me")]
@@ -346,6 +381,7 @@ namespace AgentBridge.Protocol
         public string Name { get; set; }
 
         [JsonPropertyName("slot")]
+        [JsonConverter(typeof(MinMaxValueCheckConverter))]
         public long Slot { get; set; }
 
         [JsonPropertyName("target")]
@@ -361,19 +397,19 @@ namespace AgentBridge.Protocol
         public string Name { get; set; }
     }
 
-    public enum Tag { Console, EndTurn, PlayCard, Press, UsePotion };
+    public enum Tag { Press, PlayCard, UsePotion, EndTurn, Console };
 
     public partial class ProtocolRoots
     {
-        public static ProtocolRoots FromJson(string json) => JsonSerializer.Deserialize<ProtocolRoots>(json, AgentBridge.Protocol.Converter.Settings);
+        public static ProtocolRoots FromJson(string json) => global::System.Text.Json.JsonSerializer.Deserialize<ProtocolRoots>(json, AgentBridge.Protocol.Converter.Settings);
     }
 
-    public static class Serialize
+    public static partial class Serialize
     {
         public static string ToJson(this ProtocolRoots self) => JsonSerializer.Serialize(self, AgentBridge.Protocol.Converter.Settings);
     }
 
-    internal static class Converter
+    internal static partial class Converter
     {
         public static readonly JsonSerializerOptions Settings = new(JsonSerializerDefaults.General)
         {
@@ -396,44 +432,71 @@ namespace AgentBridge.Protocol
             var value = reader.GetString();
             switch (value)
             {
-                case "console":
-                    return Tag.Console;
-                case "end_turn":
-                    return Tag.EndTurn;
-                case "play_card":
-                    return Tag.PlayCard;
                 case "press":
                     return Tag.Press;
+                case "play_card":
+                    return Tag.PlayCard;
                 case "use_potion":
                     return Tag.UsePotion;
+                case "end_turn":
+                    return Tag.EndTurn;
+                case "console":
+                    return Tag.Console;
             }
-            throw new Exception("Cannot unmarshal type Tag");
+            throw new JsonException("Cannot unmarshal type Tag");
         }
 
         public override void Write(Utf8JsonWriter writer, Tag value, JsonSerializerOptions options)
         {
             switch (value)
             {
-                case Tag.Console:
-                    JsonSerializer.Serialize(writer, "console", options);
-                    return;
-                case Tag.EndTurn:
-                    JsonSerializer.Serialize(writer, "end_turn", options);
+                case Tag.Press:
+                    JsonSerializer.Serialize(writer, "press", options);
                     return;
                 case Tag.PlayCard:
                     JsonSerializer.Serialize(writer, "play_card", options);
                     return;
-                case Tag.Press:
-                    JsonSerializer.Serialize(writer, "press", options);
-                    return;
                 case Tag.UsePotion:
                     JsonSerializer.Serialize(writer, "use_potion", options);
                     return;
+                case Tag.EndTurn:
+                    JsonSerializer.Serialize(writer, "end_turn", options);
+                    return;
+                case Tag.Console:
+                    JsonSerializer.Serialize(writer, "console", options);
+                    return;
             }
-            throw new Exception("Cannot marshal type Tag");
+            throw new NotSupportedException("Cannot marshal type Tag");
         }
 
         public static readonly TagConverter Singleton = new TagConverter();
+    }
+
+    internal class MinMaxValueCheckConverter : JsonConverter<long>
+    {
+        public override bool CanConvert(Type t) => t == typeof(long);
+
+        public override long Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            var value = reader.GetInt64();
+            if (value >= -9007199254740991 && value <= 9007199254740991)
+            {
+                return value;
+            }
+            throw new JsonException("Cannot unmarshal type long");
+        }
+
+        public override void Write(Utf8JsonWriter writer, long value, JsonSerializerOptions options)
+        {
+            if (value >= -9007199254740991 && value <= 9007199254740991)
+            {
+                JsonSerializer.Serialize(writer, value, options);
+                return;
+            }
+            throw new NotSupportedException("Cannot marshal type long");
+        }
+
+        public static readonly MinMaxValueCheckConverter Singleton = new MinMaxValueCheckConverter();
     }
     
     public class DateOnlyConverter : JsonConverter<DateOnly>
@@ -538,7 +601,7 @@ namespace AgentBridge.Protocol
                 }
                 else
                 {
-                        return default(DateTimeOffset);
+                        throw new JsonException("Cannot unmarshal date-time");
                 }
         }
 
