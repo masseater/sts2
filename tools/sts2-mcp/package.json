@@ -11,7 +11,7 @@
   "dependencies": {
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/node-repo": "catalog:",
-    "@r_masseater/tarquelo": "catalog:",
+    "@r_masseater/schema-bindings": "catalog:",
     "effect": "catalog:stack",
     "quicktype-core": "catalog:"
   },

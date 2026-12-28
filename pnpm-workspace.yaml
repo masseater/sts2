@@ -16,7 +16,7 @@ catalog:
   "@r_masseater/msch": 0.203.0
   "@r_masseater/node-repo": 0.20.1
   "@r_masseater/quinvaro": 0.5.1
-  "@r_masseater/tarquelo": 0.1.5
+  "@r_masseater/schema-bindings": 0.1.0
   "@types/node": 26.6.12
   oxlint-tsgolint: 7.1.2000
   quicktype-core: 26.1.0
@@ -40,7 +40,7 @@ permissions:
     skills: true
   "@r_masseater/quinvaro":
     skills: true
-  "@r_masseater/tarquelo":
+  "@r_masseater/schema-bindings":
     skills: true
   fallow:
     skills: true
