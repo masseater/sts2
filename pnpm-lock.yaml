@@ -198,9 +198,9 @@ catalogs:
     '@r_masseater/quinvaro':
       specifier: 0.5.1
       version: 0.5.1
-    '@r_masseater/tarquelo':
-      specifier: 0.1.5
-      version: 0.1.5
+    '@r_masseater/schema-bindings':
+      specifier: 0.1.0
+      version: 0.1.0
     '@types/node':
       specifier: 26.6.12
       version: 26.6.12
@@ -296,9 +296,9 @@ importers:
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)
-      '@r_masseater/tarquelo':
+      '@r_masseater/schema-bindings':
         specifier: 'catalog:'
-        version: 0.1.5(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.1.0)
+        version: 0.1.0(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.1.0)
       effect:
         specifier: catalog:stack
         version: 4.2.2
@@ -1625,14 +1625,14 @@ packages:
       pathe: ^2.0.3
       tsrs: '>=7.1.0-beta.tsrs7'
 
-  '@r_masseater/tarquelo@0.1.5':
-    resolution: {integrity: sha512-jEITqFIENj8GLzjnjsMGQd/UrfgStO0E9gxCxE5OASfXUb78zwSajOmT2T3GIlSVxQh5Liw2yphpwVI+cl+rVg==}
+  '@r_masseater/schema-bindings@0.1.0':
+    resolution: {integrity: sha512-fpTlJceGOZPxf26ACW2JowA1RLYlPgtx7/kQXULwAyImsY/APA9m4CSgYoAncKke4e79L2PwrTJ6uvcdWEf7hw==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@effect/platform-node-shared': ^4.1.0
       '@effect/sql-sqlite-node': ^4.1.0
-      '@r_masseater/node-repo': 0.20.4
-      '@r_masseater/quinvaro': 0.5.3
+      '@r_masseater/node-repo': 0.20.1
+      '@r_masseater/quinvaro': 0.5.1
       '@vscode/tree-sitter-wasm': '>=0.3.1'
       effect: ^4.1.0
       quicktype-core: '>=26.0.0'
@@ -6341,7 +6341,7 @@ snapshots:
       pathe: 2.0.3
       tsrs: 7.1.0
 
-  '@r_masseater/tarquelo@0.1.5(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.1.0)':
+  '@r_masseater/schema-bindings@0.1.0(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.20.1(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.1.0)':
     dependencies:
       '@effect/platform-node-shared': 4.2.1(effect@4.2.2)
       '@effect/sql-sqlite-node': 4.2.1(effect@4.2.2)

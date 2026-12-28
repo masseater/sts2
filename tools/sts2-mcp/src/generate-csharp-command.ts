@@ -1,4 +1,4 @@
-import { csharp, generates } from "@r_masseater/tarquelo";
+import { csharp, generates } from "@r_masseater/schema-bindings";
 
 import {
   Action,
