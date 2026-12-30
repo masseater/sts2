@@ -18,14 +18,14 @@ internal static class Actions
 {
     private static readonly Lazy<DevConsole> Console = new(() => new DevConsole(shouldAllowDebugCommands: true));
 
-    public static ActionResult Perform(BridgeAction action) => action.Tag switch
+    public static ActionResult Perform(BridgeAction action) => action switch
     {
-        Tag.Press => Press(action.Control ?? string.Empty),
-        Tag.PlayCard => PlayCard((int)(action.Card ?? -1), action.Target),
-        Tag.UsePotion => UsePotion((int)(action.Slot ?? -1), action.Target),
-        Tag.EndTurn => EndTurn(),
-        Tag.Console => RunConsole(action.Command ?? string.Empty),
-        _ => Fail($"unknown action {action.Tag}"),
+        { Press: { } press } => Press(press.Control),
+        { PlayCard: { } playCard } => PlayCard((int)playCard.Card, playCard.Target),
+        { UsePotion: { } usePotion } => UsePotion((int)usePotion.Slot, usePotion.Target),
+        { EndTurn: not null } => EndTurn(),
+        { PurpleConsole: { } console } => RunConsole(console.Command),
+        _ => Fail("unknown action"),
     };
 
     private static ActionResult Press(string id)
