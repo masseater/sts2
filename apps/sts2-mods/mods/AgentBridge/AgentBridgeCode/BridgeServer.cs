@@ -58,7 +58,7 @@ internal static class BridgeServer
                     break;
             }
         }
-        catch (Exception exception) when (exception is JsonException or InvalidOperationException or ArgumentException or HttpListenerException)
+        catch (Exception exception) when (exception is JsonException or InvalidOperationException or KeyNotFoundException or ArgumentException or HttpListenerException)
         {
             MainFile.Log.Error($"{MainFile.ModId}: {exception}");
             await WriteAsync(response, HttpStatusCode.InternalServerError, "text/plain", Encoding.UTF8.GetBytes(exception.ToString()));
@@ -69,8 +69,7 @@ internal static class BridgeServer
     {
         using var reader = new StreamReader(request.InputStream, Encoding.UTF8);
         string body = await reader.ReadToEndAsync();
-        return JsonSerializer.Deserialize<BridgeAction>(body, Converter.Settings)
-            ?? throw new InvalidOperationException("empty action body");
+        return JsonSerializer.Deserialize<BridgeAction>(body, Converter.Settings);
     }
 
     private static byte[] Json<T>(T value) => JsonSerializer.SerializeToUtf8Bytes(value, Converter.Settings);

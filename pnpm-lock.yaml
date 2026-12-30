@@ -205,8 +205,8 @@ catalogs:
       specifier: 26.6.12
       version: 26.6.12
     quicktype-core:
-      specifier: 26.1.1
-      version: 26.1.1
+      specifier: 27.0.0
+      version: 27.0.0
   stack:
     '@effect/tsgo':
       specifier: 0.81.1
@@ -292,13 +292,13 @@ importers:
         version: 0.21.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(effect@4.2.2)(string-width@9.0.0)
       '@r_masseater/schema-bindings':
         specifier: 'catalog:'
-        version: 0.1.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.21.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.1.1)
+        version: 0.1.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.21.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@27.0.0)
       effect:
         specifier: catalog:stack
         version: 4.2.2
       quicktype-core:
         specifier: 'catalog:'
-        version: 26.1.1
+        version: 27.0.0
     devDependencies:
       '@effect/vitest':
         specifier: 'catalog:'
@@ -539,8 +539,8 @@ packages:
     resolution: {integrity: sha512-GmzA9ckNokPypTg10pgpeHNQe7ph+iIKKmhKu3Ob9ANkswreCx7R3cKmY781K8QK3AqVL3xVh9A42JvIAbkkSA==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  '@glideapps/ts-necessities@2.2.3':
-    resolution: {integrity: sha512-gXi0awOZLHk3TbW55GZLCPP6O+y/b5X1pBXKBVckFONSwF1z1E5ND2BGJsghQFah+pW7pkkyFb2VhUQI2qhL5w==}
+  '@glideapps/ts-necessities@2.4.0':
+    resolution: {integrity: sha512-mDC+qosuNa4lxR3ioMBb6CD0XLRsQBplU+zRPUYiMLXKeVPZ6UYphdNG/EGReig0YyfnVlBKZEXl1wzTotYmPA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2005,8 +2005,8 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
-  '@types/readable-stream@4.0.10':
-    resolution: {integrity: sha512-AbUKBjcC8SHmImNi4yK2bbjogQlkFSg7shZCcicxPQapniOlajG8GCc39lvXzCWX4lLRRs7DM3VAeSlqmEVZUA==}
+  '@types/readable-stream@4.0.25':
+    resolution: {integrity: sha512-7GsxL8Wd5X3jh73/qgW7WCnbBvGSdD8U3E4Jiuus3/8I+PN20DtlkJtwFhr/sImXfDDQ2Z03i/9wNiIF3TVSsw==}
 
   '@types/semver@6.2.7':
     resolution: {integrity: sha512-blctEWbzUFzQx799RZjzzIdBJOXmE37YYEyDtKkx5Dg+V7o/zyyAxLPiI98A2jdTtDgxZleMdfV+7p8WbRJ1OQ==}
@@ -4029,8 +4029,8 @@ packages:
     resolution: {integrity: sha512-LaDq8WI96p84Ep/TLtUevOKqrf5SNG1F/tGWIqNvWXpJVUoxED4BFYEs0aPxqDGTkHhp8flRhVzIEiO7F9GOPA==}
     engines: {node: '>=22'}
 
-  quicktype-core@26.1.1:
-    resolution: {integrity: sha512-PUcOlKuKdK7U6YjCdxU7FzWYd7Aovk3qCe2qAZevD8MzhiF6vonMCT9zUAlBfnZFI9DLNfP5GLrtHY+3M8YxPQ==}
+  quicktype-core@27.0.0:
+    resolution: {integrity: sha512-z2BWMOn2GvIFMj6fdPLBZIUTPlX7wbZfArfrbWYqjQwtsVDx3BgJE4aIRb4YRzqf3RFTO99PDYACj6x1MTnpUA==}
     engines: {node: '>=20.0.0'}
 
   rc-config-loader@4.2.0:
@@ -4043,8 +4043,8 @@ packages:
     resolution: {integrity: sha512-7urDNDyx3oJt9NGkymzT3qudju76BoJhT6ICWclx6274zxMeSUOhyiceHscSBk4Lfbs0IYpjOjUwLkaOzrsJdQ==}
     engines: {node: '>=22.13'}
 
-  readable-stream@4.5.2:
-    resolution: {integrity: sha512-yjavECdqeZ3GLXNgRXgeQEdz9fvDDkNKyHnbHRFtOr7/LcfgBcmct7t/ET+HaCTqfh06OzoAxrkN/IfjJBVe+g==}
+  readable-stream@4.8.0:
+    resolution: {integrity: sha512-2jhTTU3Eilp/2DMT71gbcoqC35eQHasMJH0RHkYxwlxIv3+FR6Y5xAFZIwEGLxKkjZYEFlsiMNIdwUqjK2lLHQ==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
   reflect.getprototypeof@1.0.10:
@@ -4105,9 +4105,6 @@ packages:
   safe-array-concat@1.1.4:
     resolution: {integrity: sha512-wtZlHyOje6OZTGqAoaDKxFkgRtkF9CnHAVnCHKfuj200wAgL+bSJhdsCD2l0Qx/2ekEXjPWcyKkfGb5CPboslg==}
     engines: {node: '>=0.4'}
-
-  safe-buffer@5.1.2:
-    resolution: {integrity: sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==}
 
   safe-buffer@5.2.1:
     resolution: {integrity: sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==}
@@ -4905,7 +4902,7 @@ snapshots:
 
   '@gar/promise-retry@1.0.3': {}
 
-  '@glideapps/ts-necessities@2.2.3': {}
+  '@glideapps/ts-necessities@2.4.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -5742,7 +5739,7 @@ snapshots:
       pathe: 2.0.3
       tsrs: 7.1.0
 
-  '@r_masseater/schema-bindings@0.1.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.21.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@26.1.1)':
+  '@r_masseater/schema-bindings@0.1.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/node-repo@0.21.3(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(effect@4.2.2)(string-width@9.0.0))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.2)(quicktype-core@27.0.0)':
     dependencies:
       '@effect/platform-node-shared': 4.2.1(effect@4.2.2)
       '@effect/sql-sqlite-node': 4.2.1(effect@4.2.2)
@@ -5751,7 +5748,7 @@ snapshots:
       effect: 4.2.2
     optionalDependencies:
       '@vscode/tree-sitter-wasm': 0.3.1
-      quicktype-core: 26.1.1
+      quicktype-core: 27.0.0
 
   '@r_masseater/textlint-rule-preset-ja@0.21.9(@effect/platform-node-shared@4.2.1(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2)(minimatch@11.0.28))(effect@4.2.2)(sentence-splitter@5.1.2)(string-width@9.0.0)':
     dependencies:
@@ -6337,10 +6334,9 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/readable-stream@4.0.10':
+  '@types/readable-stream@4.0.25':
     dependencies:
       '@types/node': 26.6.12
-      safe-buffer: 5.1.2
 
   '@types/semver@6.2.7': {}
 
@@ -8422,17 +8418,17 @@ snapshots:
     dependencies:
       hookified: 3.3.0
 
-  quicktype-core@26.1.1:
+  quicktype-core@27.0.0:
     dependencies:
-      '@glideapps/ts-necessities': 2.2.3
-      '@types/readable-stream': 4.0.10
+      '@glideapps/ts-necessities': 2.4.0
+      '@types/readable-stream': 4.0.25
       '@types/urijs': 1.19.26
       browser-or-node: 3.0.0
       collection-utils: 1.0.1
       is-url: 1.2.4
       lodash: 4.18.1
       pluralize: 8.0.0
-      readable-stream: 4.5.2
+      readable-stream: 4.8.0
       unicode-properties: 1.4.1
       urijs: 1.19.11
       wordwrap: 1.0.0
@@ -8454,7 +8450,7 @@ snapshots:
       js-yaml: 4.3.3
       strip-bom: 5.0.0
 
-  readable-stream@4.5.2:
+  readable-stream@4.8.0:
     dependencies:
       abort-controller: 3.0.0
       buffer: 6.0.3
@@ -8559,8 +8555,6 @@ snapshots:
       get-intrinsic: 1.3.0
       has-symbols: 1.1.0
       isarray: 2.0.5
-
-  safe-buffer@5.1.2: {}
 
   safe-buffer@5.2.1: {}
 
