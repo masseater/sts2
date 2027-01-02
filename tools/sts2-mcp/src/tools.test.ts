@@ -1,6 +1,16 @@
 import { expect, it } from "@effect/vitest";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
-import { Array as Arr, Effect, Option, Schema, String as Str, pipe, Context, Ref } from "effect";
+import {
+  Array as Arr,
+  Effect,
+  Number as Num,
+  Option,
+  Schema,
+  String as Str,
+  pipe,
+  Context,
+  Ref,
+} from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import type { Output } from "#/api/index.ts";
@@ -49,9 +59,6 @@ const bodyOf = (request: HttpClientRequest.HttpClientRequest): Effect.Effect<str
 /** @hime5 sts2-mcp.tools.test.server-error */
 const SERVER_ERROR = 500;
 
-/** @hime5 sts2-mcp.tools.test.next */
-const NEXT = 1;
-
 const nextState = (fake: Fake): GameStateType =>
   pipe(
     Arr.get(fake.states, fake.served),
@@ -62,28 +69,27 @@ const nextState = (fake: Fake): GameStateType =>
 /** @hime5 sts2-mcp.tools.test.ok */
 const OK = 200;
 
-const answer = (
+const answer = Effect.fn(function* answer(
   ref: Ref.Ref<Fake>,
   scene: Scene,
   request: HttpClientRequest.HttpClientRequest,
-): Effect.Effect<Response> =>
-  Effect.gen(function* answerRequest() {
-    const body = yield* bodyOf(request);
-    const sent = { method: request.method, url: request.url, body };
-    const fake = yield* Ref.updateAndGet(ref, (current) => ({
-      ...current,
-      sent: [...current.sent, sent],
-    }));
-    const path = new URL(request.url).pathname;
-    if (path === "/action") {
-      return Response.json({ ok: true, message: "done" });
-    }
-    if (scene.failState) {
-      return new Response("bridge failed", { status: SERVER_ERROR });
-    }
-    yield* Ref.update(ref, (current) => ({ ...current, served: current.served + NEXT }));
-    return Response.json(nextState(fake), { status: OK });
-  });
+): Effect.fn.Return<Response> {
+  const body = yield* bodyOf(request);
+  const sent = { method: request.method, url: request.url, body };
+  const fake = yield* Ref.updateAndGet(ref, (current) => ({
+    ...current,
+    sent: [...current.sent, sent],
+  }));
+  const path = new URL(request.url).pathname;
+  if (path === "/action") {
+    return Response.json({ ok: true, message: "done" });
+  }
+  if (scene.failState) {
+    return new Response("bridge failed", { status: SERVER_ERROR });
+  }
+  yield* Ref.update(ref, (current) => ({ ...current, served: Num.increment(current.served) }));
+  return Response.json(nextState(fake), { status: OK });
+});
 
 const outputOf = (guest: Scene["guest"], script: string): Output => {
   if (typeof guest === "function") {
@@ -132,9 +138,6 @@ const fakeGame = (scene: Partial<Scene> = {}): FakeGame => {
 /** @hime5 sts2-mcp.tools.test.call */
 type Call = Readonly<{ name: string; arguments: Readonly<Record<string, unknown>> }>;
 
-/** @hime5 sts2-mcp.tools.test.outcome */
-type Outcome = Readonly<{ isError: boolean; text: string; kinds: readonly string[] }>;
-
 /** @hime5 sts2-mcp.tools.test.content */
 const Content = Schema.Struct({
   type: Schema.String,
@@ -182,47 +185,46 @@ const SETTLING = [
   gameState({ scene: "NCombat", frame: 3 }),
 ];
 
-const callTool = (game: FakeGame, call: Call): Effect.Effect<Outcome> =>
-  Effect.gen(function* callToolOnce() {
-    const body = yield* encodeJson({ jsonrpc: "2.0", id: 1, method: "tools/call", params: call });
-    const response = yield* Effect.promise(() =>
-      createMcpHandler(() =>
-        registerTools(Effect.runPromiseWith(game.context))(
-          new McpServer({ name: "sts2", version: "0.0.0" }),
-        ),
-      ).fetch(
-        new Request("http://localhost/mcp", {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-            accept: "application/json, text/event-stream",
-          },
-          body,
-        }),
+const callTool = Effect.fn(function* callTool(game: FakeGame, call: Call) {
+  const body = yield* encodeJson({ jsonrpc: "2.0", id: 1, method: "tools/call", params: call });
+  const response = yield* Effect.promise(() =>
+    createMcpHandler(() =>
+      registerTools(Effect.runPromiseWith(game.context))(
+        new McpServer({ name: "sts2", version: "0.0.0" }),
       ),
-    );
-    const text = yield* Effect.promise(() => response.text());
-    const json = pipe(
-      Arr.fromIterable(Str.linesIterator(text)),
-      Arr.findFirst(Str.startsWith(DATA_PREFIX)),
-      Option.map((line) => Str.slice(DATA_PREFIX.length)(line)),
-      Option.filter(Str.isNonEmpty),
-      Option.getOrElse(() => text),
-    );
-    const { result } = yield* decodeResult(json);
-    return {
-      isError: result.isError ?? false,
-      kinds: pipe(
-        result.content,
-        Arr.map((item) => item.type),
-      ),
-      text: pipe(
-        result.content,
-        Arr.map((item) => item.text ?? ""),
-        Arr.join("\n"),
-      ),
-    };
-  }).pipe(Effect.orDie);
+    ).fetch(
+      new Request("http://localhost/mcp", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+        },
+        body,
+      }),
+    ),
+  );
+  const text = yield* Effect.promise(() => response.text());
+  const json = pipe(
+    Arr.fromIterable(Str.linesIterator(text)),
+    Arr.findFirst(Str.startsWith(DATA_PREFIX)),
+    Option.map((line) => Str.slice(DATA_PREFIX.length)(line)),
+    Option.filter(Str.isNonEmpty),
+    Option.getOrElse(() => text),
+  );
+  const { result } = yield* decodeResult(json);
+  return {
+    isError: result.isError ?? false,
+    kinds: pipe(
+      result.content,
+      Arr.map((item) => item.type),
+    ),
+    text: pipe(
+      result.content,
+      Arr.map((item) => item.text ?? ""),
+      Arr.join("\n"),
+    ),
+  };
+}, Effect.orDie);
 
 it.live("sts2_state はトンネルを開いてホストのブリッジの状態を返す", () =>
   Effect.gen(function* readsState() {

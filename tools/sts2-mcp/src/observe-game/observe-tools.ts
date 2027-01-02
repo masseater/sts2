@@ -5,7 +5,9 @@ import { Vm, defineTool, recovered, screenshot, state, tunnelTo } from "#/api/in
 import type { Services } from "#/api/index.ts";
 import { INSTANCE_SCHEMA, SHOT_SCHEMA, STATE_OUTPUT, instanceOf } from "#/request/index.ts";
 import type { InstanceRequest, ShotRequest } from "#/request/index.ts";
-import { json, png } from "#/tool-result.ts";
+import { json } from "#/tool-result.ts";
+
+import { png } from "./screenshot.ts";
 
 const readState = Effect.fn(
   function* readState({ instance }: InstanceRequest) {

@@ -41,8 +41,8 @@ export const INSTALLED_PREFIX = "INSTALLED=";
 /** @hime5 sts2-mcp.guest-scripts.wanted-prefix */
 export const WANTED_PREFIX = "WANTED=";
 
-/** @hime5 sts2-mcp.guest-scripts.single */
-const SINGLE = 1;
+/** @hime5 sts2-mcp.guest-scripts.build-instances */
+const BUILD_INSTANCES = 1;
 
 const lines = (parts: readonly string[]): string => pipe(parts, Arr.join("\n"));
 
@@ -103,7 +103,7 @@ export const deployScript = ({ ref, mods }: Deploy): string =>
     ...fetchRef(ref),
     `git -C ${quote(REPOSITORY)} checkout --quiet --force --detach FETCH_HEAD`,
     "if ($LASTEXITCODE -ne 0) { exit 1 }",
-    devLoop({ mods, instances: SINGLE, launch: false, build: true }),
+    devLoop({ mods, instances: BUILD_INSTANCES, launch: false, build: true }),
     "if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
     `$record = @{ sha = (git -C ${quote(REPOSITORY)} rev-parse HEAD); mods = @(${list(mods)}) } | ConvertTo-Json -Compress`,
     `Set-Content -Path ${quote(DEPLOYED_FILE)} -Value $record -Encoding UTF8`,
