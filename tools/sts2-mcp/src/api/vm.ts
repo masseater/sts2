@@ -17,8 +17,10 @@ import {
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { Sts2Failed } from "#/errors.ts";
-import { encodePowerShell, quote, withTextOutput } from "#/powershell.ts";
+import { quote } from "#/powershell.ts";
 import { bridgePort } from "#/protocol/index.ts";
+
+import { encodePowerShell, withTextOutput } from "./host-script.ts";
 
 /** @hime5 sts2-mcp.vm.output */
 export type Output = Readonly<{ exitCode: number; output: string }>;
@@ -27,7 +29,7 @@ export type Output = Readonly<{ exitCode: number; output: string }>;
 type Tunnel = Readonly<{
   instances: number;
   scope: Scope.Closeable;
-  running: Effect.Effect<boolean>;
+  running: Effect.Effect<boolean, Sts2Failed>;
 }>;
 
 /** @hime5 sts2-mcp.vm.vm-shape */
@@ -145,7 +147,10 @@ const spawnTunnel = Effect.fn(function* spawnTunnel(
   ]);
   const handle = yield* spawner.spawn(command).pipe(Scope.provide(scope), Effect.mapError(failed));
   yield* handle.all.pipe(Stream.decodeText, tunnelReady);
-  const running = handle.isRunning.pipe(Effect.orElseSucceed(() => false));
+  const running = handle.isRunning.pipe(
+    Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(false)),
+    Effect.mapError(failed),
+  );
   const tunnel: Tunnel = { instances, scope, running };
   return tunnel;
 });

@@ -17,4 +17,6 @@ export type {
   ShotRequest,
   StartRequest,
 } from "./inputs.ts";
-export { ACT_OUTPUT, GUEST_OUTPUT, START_OUTPUT, STATE_OUTPUT } from "./outputs.ts";
+export { ACT_OUTPUT } from "./act-output.ts";
+export { GUEST_OUTPUT, START_OUTPUT } from "./guest-outputs.ts";
+export { STATE_OUTPUT } from "./state-output.ts";

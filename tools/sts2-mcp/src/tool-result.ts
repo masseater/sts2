@@ -1,9 +1,6 @@
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import { Effect, Schema } from "effect";
 
-/** @hime5 sts2-mcp.tool-result.png */
-const PNG = "image/png";
-
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 export const text = (value: string): CallToolResult => ({
@@ -17,9 +14,3 @@ export const json = (value: Readonly<Record<string, unknown>>): Effect.Effect<Ca
     Effect.map((encoded) => ({ ...text(encoded), structuredContent: { ...value } })),
     Effect.orDie,
   );
-
-export const png = (bytes: Uint8Array): CallToolResult => ({
-  content: [
-    { type: "image", data: globalThis.Buffer.from(bytes).toString("base64"), mimeType: PNG },
-  ],
-});
